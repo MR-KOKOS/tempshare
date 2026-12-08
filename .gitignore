@@ -1,0 +1,10 @@
+/target/
+/dist/
+*.log
+*.rej
+*.orig
+
+# Local notes and review logs (contain machine-specific paths)
+/IDEA.md
+/audit/
+/audit-lightweight/

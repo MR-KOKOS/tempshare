@@ -1,0 +1,43 @@
+[package]
+name = "tempshare"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Experimental desktop app for sharing files through expiring links from a private Backblaze B2 bucket"
+repository = "https://github.com/MR-KOKOS/tempshare"
+license = "MIT"
+
+[dependencies]
+winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11", "wayland", "wayland-dlopen", "wayland-csd-adwaita-notitle"] }
+softbuffer = { version = "0.4", default-features = false, features = ["x11", "x11-dlopen", "wayland", "wayland-dlopen"] }
+fontdue = { version = "0.9", default-features = false, features = ["std"] }
+arboard = { version = "3.7", default-features = false, features = ["wayland-data-control"] }
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal", "wayland"] }
+ureq = { version = "3.5", default-features = false, features = ["rustls", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+directories = "6"
+fs2 = "0.4"
+tempfile = "3"
+sha1 = "0.10"
+percent-encoding = "2"
+keyring-core = "1"
+
+[dev-dependencies]
+tiny_http = "0.12"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5", default-features = false, features = ["blocking-api"] }
+zbus-secret-service-keyring-store = { version = "1", default-features = false, features = ["rt-async-io-crypto-rust"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-native-keyring-store = { version = "1", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
