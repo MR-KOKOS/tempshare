@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#7c3aed"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="32" font-weight="600" fill="#ffffff">T</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>TempShare</title>
+  <rect x="16" y="16" width="224" height="224" fill="#11111b"/>
+  <g transform="scale(16)">
+    <path d="M3 2h7l3 3v9H3Zm2 4v1h1v1l1 1-1 1v1H5v1h6v-1h-1v-1L9 9l1-1V7h1V6Z" fill="#a6e3a1" fill-rule="evenodd"/>
+  </g>
 </svg>
