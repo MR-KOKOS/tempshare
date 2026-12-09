@@ -14,7 +14,9 @@ use std::{
     },
     time::Duration,
 };
-use ureq::{Agent, Body, SendBody, http::Response, http::Uri};
+use ureq::{
+    Agent, Body, SendBody, http::Response, http::Uri, unversioned::resolver::DefaultResolver,
+};
 
 const AUTHORIZE: &str = "https://api.backblazeb2.com/b2api/v4/b2_authorize_account";
 /// Returned for HTTP 401 on account-scoped APIs, so the worker drops an expired/revoked session.
@@ -144,7 +146,7 @@ pub struct Version {
 }
 
 fn build_agent(https_only: bool) -> Agent {
-    Agent::config_builder()
+    let config = Agent::config_builder()
         .https_only(https_only)
         .max_redirects(0)
         .http_status_as_error(false)
@@ -152,8 +154,9 @@ fn build_agent(https_only: bool) -> Agent {
         .timeout_connect(Some(Duration::from_secs(15)))
         .timeout_global(Some(Duration::from_secs(30)))
         .user_agent(concat!("TempShare/", env!("CARGO_PKG_VERSION")))
-        .build()
-        .into()
+        .build();
+    // Lets `cancel()` interrupt a stalled request on Windows too.
+    Agent::with_parts(config, crate::net::connector(), DefaultResolver::default())
 }
 
 /// Runs a blocking HTTP call against the shared `Agent` in `cancel`.

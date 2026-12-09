@@ -2,6 +2,7 @@
 mod b2;
 mod history;
 mod model;
+mod net;
 mod render;
 mod secrets;
 mod ui;
